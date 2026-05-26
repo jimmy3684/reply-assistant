@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#176b87" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="心动回话" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>心动回话助手</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="composer" aria-label="聊天回复助手">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Reply Assistant</p>
+            <h1>心动回话助手</h1>
+          </div>
+          <button class="icon-button" id="clearBtn" type="button" title="清空">
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+
+        <div class="input-zone">
+          <label for="messageInput">对方刚发来的话</label>
+          <textarea
+            id="messageInput"
+            rows="7"
+            placeholder="比如：今天累死了，不想说话……"
+          ></textarea>
+        </div>
+
+        <div class="control-grid">
+          <fieldset>
+            <legend>关系阶段</legend>
+            <div class="segmented" id="stageGroup">
+              <button type="button" class="active" data-value="new">刚认识</button>
+              <button type="button" data-value="warm">暧昧中</button>
+              <button type="button" data-value="dating">约会中</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>回复风格</legend>
+            <div class="segmented" id="toneGroup">
+              <button type="button" class="active" data-value="gentle">温柔</button>
+              <button type="button" data-value="playful">轻松</button>
+              <button type="button" data-value="direct">真诚</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="options">
+          <label class="toggle">
+            <input id="askQuestion" type="checkbox" checked />
+            <span>带一个好接的问题</span>
+          </label>
+          <label class="toggle">
+            <input id="moveForward" type="checkbox" />
+            <span>尝试推进见面</span>
+          </label>
+        </div>
+
+        <button class="primary-action" id="generateBtn" type="button">
+          生成回复
+        </button>
+      </section>
+
+      <section class="results" aria-live="polite">
+        <div class="result-header">
+          <h2>可直接发送</h2>
+          <p id="readout">输入一句话后，我会给你 3 种回复。</p>
+        </div>
+        <div class="cards" id="replyCards"></div>
+      </section>
+    </main>
+
+    <template id="replyTemplate">
+      <article class="reply-card">
+        <div class="reply-card-top">
+          <span class="badge"></span>
+          <button class="copy-button" type="button">复制</button>
+        </div>
+        <p class="reply-text"></p>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
